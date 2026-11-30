@@ -233,7 +233,7 @@
             </div>
           </div>
         </div>
-        <form class="inquiry-form" action="mailto:bigboysrental.ph@gmail.com" method="post" enctype="text/plain">
+        <form class="inquiry-form" action="https://api.web3forms.com/submit" method="POST" aria-busy="false">
           <div class="form-heading">
             <span class="card-number">RENTAL INQUIRY</span>
             <h3>Contact Us!</h3>
@@ -269,7 +269,26 @@
             <textarea id="message" name="Message" rows="4" placeholder="Tell us a little about your project" required></textarea>
           </div>
           <button class="button button-primary form-submit" type="submit">Send inquiry <span aria-hidden="true">→</span></button>
-          <p class="form-note">Your email app will open with your inquiry ready to send.</p>
+          <p class="form-note">We'll get back to you via email as soon as possible.</p>
+          <div class="form-toast" role="status" aria-live="polite" aria-atomic="true">
+            <span class="form-toast__icon form-toast__icon--success" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m5 12 4 4L19 6"></path>
+              </svg>
+            </span>
+            <span class="form-toast__icon form-toast__icon--error" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 8v5m0 3h.01"></path>
+              </svg>
+            </span>
+            <div class="form-toast__content">
+              <p class="form-toast__title"></p>
+              <p class="form-toast__message"></p>
+            </div>
+            <button class="form-toast__close" type="button" aria-label="Close notification">×</button>
+            <span class="form-toast__progress" aria-hidden="true"></span>
+          </div>
         </form>
       </div>
     </section>

@@ -478,8 +478,64 @@ h1, h2, h3, h4, p { margin-top: 0; }
   color: var(--muted);
 }
 .form-submit { min-height: 48px; cursor: pointer; }
+.form-submit:disabled { cursor: not-allowed; }
+.form-submit.is-success, .form-submit.is-success:hover { background: var(--forest); }
+.form-submit:disabled:not(.is-success),
+.form-submit:disabled:not(.is-success):hover { background: var(--orange); }
 .form-note {
   margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5;
+}
+.form-toast {
+  position: fixed; z-index: 30; right: 24px; bottom: 24px;
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) 44px;
+  align-items: start; gap: 12px; width: min(420px, calc(100vw - 48px));
+  padding: 18px 14px 14px; overflow: hidden;
+  border: 1px solid var(--forest); border-left: 4px solid var(--forest);
+  border-radius: var(--radius-panel); background: var(--forest-dark);
+  box-shadow: var(--shadow); color: var(--white);
+  opacity: 0; transform: translateY(12px); visibility: hidden;
+  pointer-events: none;
+  transition: opacity .22s ease, transform .38s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility .22s ease;
+}
+.form-toast.is-visible {
+  opacity: 1; transform: translateY(0); visibility: visible; pointer-events: auto;
+}
+.form-toast.is-error { border-left-color: #d93838; }
+.form-toast__icon {
+  display: grid; width: 24px; height: 24px; place-items: center;
+  margin-top: 1px; color: var(--yellow);
+}
+.form-toast__icon svg { display: block; width: 24px; height: 24px; }
+.form-toast__icon--error { display: none; color: #d93838; }
+.form-toast.is-error .form-toast__icon--success { display: none; }
+.form-toast.is-error .form-toast__icon--error { display: grid; }
+.form-toast__content { min-width: 0; }
+.form-toast__title {
+  margin: 0 0 4px; font-size: 15px; font-weight: 700; line-height: 1.3;
+}
+.form-toast__message {
+  margin: 0; color: var(--white); font-size: 13px; line-height: 1.5;
+}
+.form-toast__close {
+  display: grid; width: 44px; min-height: 44px; place-items: center;
+  padding: 0; border: 1px solid var(--forest); border-radius: var(--radius-control);
+  background: transparent; color: var(--white); font-size: 24px; line-height: 1;
+  cursor: pointer; transition: background .2s ease;
+}
+.form-toast__close:hover { background: var(--forest); }
+.form-toast__progress {
+  position: absolute; inset: auto 0 0; height: 3px; background: var(--yellow);
+  transform: scaleX(1); transform-origin: left center;
+}
+.form-toast.is-success.is-visible .form-toast__progress {
+  animation: toast-progress 4s linear forwards;
+}
+.form-toast.is-error.is-visible .form-toast__progress {
+  animation: toast-progress 6s linear forwards;
+}
+@keyframes toast-progress {
+  to { transform: scaleX(0); }
 }
 
 /* ============================================================================
@@ -648,6 +704,10 @@ a:focus-visible, button:focus-visible {
   .form-heading { margin-bottom: 20px; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
   .form-field { margin-bottom: 14px; }
+  .form-toast {
+    right: 16px; bottom: 16px; width: min(420px, calc(100% - 32px));
+    gap: 10px; padding: 16px 12px 12px;
+  }
   /* -- footer -- */
   .site-footer {
     display: grid; grid-template-columns: 1fr; gap: 12px; padding: 22px;
@@ -692,6 +752,7 @@ a:focus-visible, button:focus-visible {
   *, *::before, *::after {
     scroll-behavior: auto !important; transition-duration: .01ms !important;
   }
+  .form-toast, .form-toast__progress { transition: none; animation: none; }
   .reveal {
     opacity: 1; transform: none; transition: none; will-change: auto;
   }

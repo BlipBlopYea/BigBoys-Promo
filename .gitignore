@@ -2,3 +2,10 @@
 .agents/
 .agents
 
+
+.github/
+.copilotignore
+.impeccable/
+.agents/
+repomix-output.*
+repomix.config.json
